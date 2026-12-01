@@ -1,193 +1,116 @@
-# Qrew — Multi-Tenant Access Control & Operations Platform (MVP)
+# Qrew — Frontend Wireframe
 
-Qrew is an enterprise-grade multi-tenant management and access-control platform designed with a clean, modern SaaS architecture inspired by Linear, Stripe, and Vercel.
+Clickable, frontend-only wireframe of the Qrew multi-tenant platform. It is organized **per interface** so each screen group is self-contained, easy to extend while wireframing, and straightforward to migrate or leave behind when copying markup/styles into the real app.
 
----
+No build step, no bundler, no dependencies (works directly over `file://` as well as HTTP). Open `index.html` in a browser, or serve the folder:
 
-## 1. Architectural Model & Hierarchical Scoping
-
-Qrew enforces a strict 4-level organizational hierarchy with isolated operational authorities:
-
-$$\text{Platform} \longrightarrow \text{Tenants} \longrightarrow \text{Offices} \longrightarrow \text{Office Members}$$
-
-### Operational Authority Boundaries
-
-1. **Platform Workspace (Global Governance)**
-   * **Strict Ownership**: Manages **Tenants** and Tenant CRUD operations (`Create Tenant`, `Read/Filter Tenants`, `Update Tenant`, `Suspend/Activate Tenant`, `Delete Tenant`).
-   * **Platform Assets**: Global platform users, platform roles (`Platform Owner`, `Platform Admin`, `Platform User`), and system-wide audit logs.
-   * **Strict Boundary**: Platform level cannot directly create, edit, or delete branch offices, and cannot manage office staff rosters.
-
-2. **Tenant Workspace (Organization Namespace)**
-   * **Strict Ownership**: Manages **Offices** and Office CRUD operations (`Create Office`, `Read Offices`, `Update Office Details`, `Suspend/Activate Office`, `Delete Office`).
-   * **Tenant Member Pool**: Onboards verified users into the organization and assigns tenant-level roles (`Tenant Admin`, `Tenant Manager`, `Tenant Member`).
-   * **Strict Boundary**: Tenant level cannot create tenants (Platform only) and cannot directly assign staff within an office without switching into the designated Office Workspace.
-
-3. **Office Workspace (Physical Branch Workplace)**
-   * **Strict Ownership**: Manages **Office Staff Operations** (`Add Office Staff`, `Change Office Role`, `Remove Office Staff`).
-   * **Precondition Guard**: Only verified active members of the parent tenant can be assigned as staff to this branch.
-   * **Strict Boundary**: Office level cannot create, edit, or suspend offices (managed exclusively by the parent Tenant Workspace). Office metadata is read-only in this tier.
-
-> **Crucial Business Rules**:
-> 1. **Separation of Governance**: A **Platform Owner** cannot hold the **Tenant Admin** or **Tenant Owner** role inside any organization. Platform governance remains strictly decoupled from tenant-level operations.
-> 2. **Tenant Membership Requirement**: A user must first be an enrolled member of a parent tenant before they can be assigned to an office belonging to that tenant. Removing a user from a tenant automatically revokes their office staff assignments across all child branches.
-
----
-
-## 2. Technology Stack
-
-* **Markup**: Semantic HTML5
-* **Styling**: Modern CSS3 using CSS Custom Properties (Variables), Flexbox, CSS Grid, and custom status indicators
-* **Scripting**: Vanilla JavaScript (ES6+ modular architecture, zero frameworks/dependencies)
-* **Persistence**: Browser `localStorage` with seed datasets, live data persistence, and one-click database reset
-
----
-
-## 3. Project File Structure
-
-```
-qrew/
-├── index.html            # Main semantic application shell and topbar/sidebar layouts
-├── css/
-│   └── style.css         # Design system tokens, component styling, and responsive layout
-├── js/
-│   ├── data.js           # localStorage state engine, default seed models, and RBAC query methods
-│   ├── components.js     # Modal manager, toast notifications, SVG icons, and badge components
-│   └── app.js            # SPA hash router, view renderers, and interactive event handlers
-└── README.md             # Architecture documentation and user manual
+```bash
+npx serve .
+# or
+python -m http.server 8080
 ```
 
----
-
-## 4. UI/UX Design System & Palette
-
-The user interface adheres to a warm, high-contrast executive editorial palette:
-
-* `--color-bg`: `#F7F4F0` (Warm Cream / Ivory)
-* `--color-surface`: `#EFECE6` (Soft Oatmeal / Beige)
-* `--color-text-primary`: `#1F1D1A` (Deep Espresso / Charcoal)
-* `--color-text-muted`: `#7A736B` (Warm Taupe / Gray-Brown)
-* `--color-accent`: `#9E5334` (Terracotta / Rust)
-* `--color-accent-hover`: `#854327` (Deep Rust / Burnt Sienna)
-* `--color-dark`: `#26201D` (Rich Dark Brown)
-* `--color-border`: `#E3DDD3` (Soft Warm Border)
-
----
-
-## 5. Workspaces & Navigation Architecture
-
-Qrew implements three distinct workspaces accessible via the top-level workspace switcher tabs, each featuring its own dedicated contextual sidebar navigation:
-
-### 1. Platform Workspace
-* **Top Navigation Tab**: `Platform`
-* **Dedicated Sidebar**:
-  - **Overview** (`#platform/overview`): High-level system statistics, recent tenants, and live audit feed.
-  - **Tenants** (`#platform/tenants`): Filterable directory of all registered organizations with creation and status management.
-  - **Platform Users** (`#platform/users`): Directory of platform credentials, cross-tenant membership inspectors, and account activation.
-  - **Platform Roles** (`#platform/roles`): Inspection matrix of platform-level roles (`Platform Owner`, `Platform Admin`, `Platform User`) and permissions.
-  - **Audit Logs** (`#platform/audit-logs`): Tamper-evident, filterable activity trail of all platform-wide events.
-
-### 2. Tenant Workspace
-* **Top Navigation Tab**: `Tenant`
-* **Context Picker**: Organization dropdown selector in sidebar to instantly switch between tenants.
-* **Dedicated Sidebar**:
-  - **Overview** (`#tenant/overview?id={tenantId}`): Organization metrics, branch summary, and member roster preview.
-  - **Offices** (`#tenant/offices?id={tenantId}`): Branch and facility management with creation modals and status toggles.
-  - **Members** (`#tenant/members?id={tenantId}`): Organization membership directory with role assignments.
-  - **Tenant Roles** (`#tenant/roles?id={tenantId}`): RBAC permissions inspection matrix for tenant operations (`tenant_*`, `office_*`).
-  - **Quick Action**: Direct return link `← Return to Platform`.
-
-### 3. Office Workspace
-* **Top Navigation Tab**: `Office`
-* **Context Picker**: Branch dropdown selector scoped to the parent organization.
-* **Dedicated Sidebar**:
-  - **Overview** (`#office/overview?tenantId={tenantId}&officeId={officeId}`): Branch facility details, on-site personnel counts, provisioned departments summary, and parent organization linkage.
-  - **Staff** (`#office/staff?tenantId={tenantId}&officeId={officeId}`): On-site staff assignments strictly selectable from parent tenant members.
-  - **Departments** (`#office/departments?tenantId={tenantId}&officeId={officeId}`): Dedicated directory of branch operational departments with direct click-through to Department Workspaces.
-  - **Roles & Permissions** (`#office/roles?tenantId={tenantId}&officeId={officeId}`): Physical facility operational roles (`Office Manager`, `Office Supervisor`, `Office Staff`).
-  - **Activity** (`#office/activity?tenantId={tenantId}&officeId={officeId}`): Branch-specific audit and activity log.
-  - **Quick Actions**: Link to Facility Configuration Centre, `← Back to Tenant` and `← Return to Platform`.
-
----
-
-## 6. The 7-Interface System Architecture Flow
-
-Qrew implements the complete 7-interface system architecture flow depicted in the system hierarchy blueprint:
+## Hierarchy
 
 ```
-[1. Qrew.com Landing & Auth] ──> [Platform User Gateway]
-                                         │
-                 ┌───────────────────────┴───────────────────────┐
-                 ▼                                               ▼
-     [2. Platform Admins Panel]                      [3. Tenant Admins Panel]
-                 │                                        (ctg.sst.com)
-                 ▼                                         │        │
-   [4. Office Configuration Centre]                        │        ▼
-                 │                                         ▼   [6. Department Workspace]
-                 ▼                            [5. Office Admins Panel]      │
-    [5. Office Admins Panel]                                                ▼
-                                                               [7. Office Member Workspace]
+Platform → Tenant → Office → Department → Member
 ```
 
-### Flow Breakdown & URLs
+| Level | Owns | Cannot |
+|---|---|---|
+| Platform | Tenants (CRUD, suspend), platform users & roles | Manage offices or office staff directly |
+| Tenant | Offices (CRUD), tenant member pool, tenant roles, domain/plan settings | Create tenants |
+| Office | Office staff, departments, invoices, clients, files | Create/edit offices |
+| Department | Department roster, operational queue | — |
+| Member | Own tasks, shift, activity | — |
 
-1. **1. Landing & Authentication (`#landing`)**
-   * **Domain Context**: `Qrew.com` public portal.
-   * **Features**: Full-width SaaS landing page, hero section, interactive 4-tier architecture cards, enterprise capabilities grid, and 4 one-click persona login cards (Sakib - Platform Owner, Rafiqul Islam - Tenant Admin, Jack Rahman - Office Manager, Nusrat Jahan - Office Staff).
+Business rules enforced in `core/data.js`:
 
-2. **2. Qrew Platform Admins (`#platform/overview`)**
-   * **Domain Context**: Global administrative headquarters.
-   * **Features**: Global tenant governance, multi-tenant directory, platform credential management, RBAC permission matrices, and a direct launcher into the **Office Configuration Centre**.
+1. A Platform Owner cannot be a Tenant Admin/Owner.
+2. A user must be a tenant member before being assigned to one of that tenant's offices.
+   Deleting a tenant or office cascades to its memberships/staff.
+3. Mutations are written to an audit log.
 
-3. **3. Tenant Admins Panel (`#tenant/overview?id=ten_ctg`)**
-   * **Domain Context**: Organization administration (`ctg.sst.com`).
-   * **Features**: Organization overview, branch office directory with quick action links to **Office Configuration Centre** and **Office Admin Panel**, verified member onboarding, and tenant-scoped role configuration.
+## Folder Structure
 
-4. **4. Office Configuration Centre (`#office-config?tenantId=ten_ctg&officeId=off_ctg_port`)**
-   * **Domain Context**: Physical plant and infrastructure setup studio.
-   * **Features**: Facility code, security classification tier, floor area, occupancy limits, operational shift configuration with check-in grace period, and the **Department Provisioning UI** (provision, edit, or deprovision departments), followed by a 1-click **"Deploy to Office Admin"** transition.
+```text
+index.html                         App shell & ordered script/stylesheet manifest
+README.md                          Architecture & wireframe guide
+.agents/rules/                     Palette and UI/UX guidelines
 
-5. **5. Office Admins Panel (`#office/overview?tenantId=ten_ctg&officeId=off_ctg_port`)**
-   * **Domain Context**: On-site branch operations management.
-   * **Features**: Facility overview, on-site staff roster, a dedicated **Departments** tab (`#office/departments`), role matrices, chronological activity trail, and direct drill-downs into Department Workspaces.
+styles/                            Shared design system & shell CSS
+  tokens.css                       :root colors, fonts, shadows, radii, layout metrics
+  shell.css                        Reset, sidebar, topbar, domain badge, responsive rules
+  components.css                   Reusable buttons, cards, tables, badges, modals, toasts
 
-6. **6. Department Workspace (`#department/overview?deptId=dept_ctg_ops`)**
-   * **Domain Context**: Operational unit hub (e.g. *Port Operations*, *Fleet & Logistics*, *Facility Security*).
-   * **Features**: Department KPIs (Assigned personnel, On-duty today, Queue items, Shift coverage), department staff roster with sub-roles (*Department Lead*, *Operations Specialist*), interactive daily operational queue with status toggles, and direct links to **Office Member Workspaces**.
+core/                              Shared runtime (classic scripts on window.Qrew)
+  ui.js                            QrewUI: SVG icons, modal, confirmDialog, toast, badges, emptyState
+  data.js                          QrewStore: localStorage-backed seed data, RBAC, business rules
+  app.js                           Namespace, shared state, domain helpers, interface registry
+  router.js                        Hash parser (including legacy aliases) & route dispatcher
+  shell.js                         Sidebar/topbar/profile rendering, global listeners, boot
 
-7. **7. Office Member Workspace (`#member/overview?userId=usr_nusrat`)**
-   * **Domain Context**: Individual employee self-service hub (e.g. *Nusrat Jahan, Operations Specialist*).
-   * **Features**: Employee profile card with tenant/office/department badges, active shift indicator (`Morning Shift 08:00 - 16:00 • Checked In`), interactive daily task checklist with instant status toggles, department supervisor and on-shift team contact cards, and personal timeclock/activity history.
+wireframe/                         Wireframe-only conveniences (do not copy to real app)
+  personas.js                      1-Click Persona Login modal
 
-### Interactive Quick Navigator: "Flow (1-7)"
-At any time, clicking the **"Flow (1-7)"** button in the top navigation bar opens an interactive popover allowing immediate 1-click navigation to any of the 7 interfaces.
+interfaces/                        One folder per workspace / interface
+  landing/
+    landing.css                    Platform & Tenant landing styles
+    platform-landing.js            #landing
+    tenant-landing.js              #tenant-landing?id=
+  platform/
+    tenants.js                     Tenants directory + tenant CRUD modals
+    index.js                       #platform/* (Overview, Tenants, 9 titled placeholders)
+  super-admin/
+    index.js                       #super-admin/* (Permission Catalog, Platform Setting placeholders)
+  tenant/
+    overview.js                    #tenant/overview?id=
+    offices.js                     #tenant/offices?id= + office CRUD modals
+    members.js                     #tenant/members?id= + member role/assignment modals
+    roles.js                       #tenant/roles?id=
+    settings.js                    #tenant/settings?id= (company profile, domain, plan)
+    index.js                       Tenant workspace registration, sidebar, tenant picker
+  office-config/
+    index.js                       #office-config/* (4 titled placeholders + all-offices picker)
+  office/
+    index.js                       #office/* (5 titled placeholders + tenant-offices picker)
+  office-admin/
+    index.js                       #office-admin/* (3 titled placeholders + tenant-offices picker)
+  department/
+    department.css                 Department workspace styles
+    index.js                       #department/* (KPIs, roster, queue, task & staff modals)
+  member/
+    member.css                     Member workspace styles
+    index.js                       #member/* (profile, shift, checklist, contacts, activity)
+```
 
----
+## Routes
 
-## 7. Key Usability & Enterprise Features
+| Workspace | Route prefix | Topbar domain | Status |
+|---|---|---|---|
+| Platform landing | `#landing` | — | Built |
+| Tenant landing | `#tenant-landing?id=` | — | Built |
+| Platform Admin | `#platform/*` | `app.qrew.com/admin` | Overview + 3-level Tenants tree built; 9 placeholders |
+| Super Admin | `#super-admin/*` | `app.qrew.com/admin` | 2 placeholders |
+| Tenant | `#tenant/*?id=` | `app.<tenant>.com` | Overview, 2-level Offices tree, Members, Roles, Settings built |
+| Office Config | `#office-config/*?tenantId=&officeId=` | `app.qrew.com/office config` | 4 placeholders |
+| Office | `#office/*?tenantId=&officeId=` | `sst.ctg.com` / `sst.mgl.com` | 5 placeholders |
+| Office Admin | `#office-admin/*?tenantId=&officeId=` | `sst.ctg.com/admin` / `sst.mgl.com/admin` | 3 placeholders |
+| Department | `#department/*?deptId=` | `sst.ctg.com` / `sst.mgl.com` | Built |
+| Member | `#member/*?userId=` | `sst.ctg.com` / `sst.mgl.com` | Built |
 
-* **Collapsible Sidebar**: Expand/collapse sidebar via the toggle chevron, topbar button, brand logo click, or the `Ctrl+B` / `Cmd+B` keyboard shortcut.
-* **Editable User Profile**: Access "My Profile" directly from the user dropdown to edit user name, email, or view current permissions.
-* **Strict Role Separation Enforcement**: Architectural guards prevent Platform Owners from being assigned Tenant Admin roles.
-* **Strict Tenant Member Scoping**: Office staff assignment modals only allow picking verified members of the governing organization.
-* **Demo Data Reset**: Instant one-click restore from the top-right profile dropdown.
+## Shell & UI Highlights
 
-7. **Audit Logs (`#audit-logs`)**
-   * Chronological activity feed tracking every creation, update, deletion, role assignment, and status change.
-   * Live keyword search, action filter, and resource type filter.
+- **Per-panel color identity:** `core/app.js` + `styles/tokens.css` apply `--panel-accent`, `--panel-accent-light`, and `--panel-accent-hover` dynamically per workspace, with panel-scoped user persona sync in `core/shell.js`.
+- **Collapsible sidebar:** Toggle via the header button (`#sidebar-toggle-btn`) or `Ctrl+B` / `Cmd+B`, with collapsed state persisted in `localStorage` (`qrew_sidebar_collapsed`) and hover tooltips.
+- **Hierarchical tree explorers:** `#platform/tenants` (3-level root → tenant → office) and `#tenant/offices` (2-level tenant → office) support search, status filtering, and action menus.
 
----
+## Adding or Extending an Interface
 
-## 6. How to Run Locally
+1. **New view in an existing interface**: add or replace the view branch in `interfaces/<name>/index.js` (or extract a sub-file like `interfaces/tenant/offices.js` and include its `<script>` tag in `index.html`).
+2. **New interface**: create `interfaces/<name>/index.js` calling `Qrew.registerInterface({ id, brandHome, getDomainBadge, getSidebarConfig, render })`, add its route normalization in `core/router.js`, and add its `<script>` (and optional `.css`) tag to `index.html`.
 
-Because Qrew is built entirely with native web technologies, no build tools, bundlers, or `npm install` steps are required:
+## Data & Wireframe-Only Items
 
-1. Open `index.html` directly in any modern web browser (Chrome, Edge, Firefox, Safari).
-2. Alternatively, serve with a lightweight local HTTP server:
-   ```bash
-   npx serve .
-   # or
-   python -m http.server 8080
-   ```
-3. Use the top-right profile menu (`SA` avatar) to **Reset Demo Data** at any time to return to the original initial seed data.
-#   Q r e w  
- 
+- State lives in `localStorage` under `qrew_platform_state_v4`, seeded with one tenant (`SST`), two port offices (`Chittagong Port Office`, `Mongla Port Office`), departments, users, tasks, and audit logs. Use **Profile menu → Reset Demo Data** to restore the seed. Bump `STORAGE_KEY` in `core/data.js` when the seed shape changes.
+- Items marked `wireframe-only` (`wireframe/personas.js`, quick-switch bars in `interfaces/member/index.js` and `interfaces/landing/platform-landing.js`, and the demo reset menu item) are for testing flows and should not be copied into the production app.

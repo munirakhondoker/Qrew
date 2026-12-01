@@ -3,7 +3,7 @@
  * Hierarchical Multi-Tenant Access Control: Platform -> Tenants -> Offices -> Office Members
  */
 
-const STORAGE_KEY = 'qrew_platform_state_v4';
+const STORAGE_KEY = 'qrew_platform_state_v5';
 
 const DEFAULT_DATA = {
   currentUser: {
@@ -19,8 +19,9 @@ const DEFAULT_DATA = {
     { id: 'usr_jack', name: 'Jack Rahman', email: 'jack@qrew.io', platformRole: 'Platform User', status: 'Active', createdAt: '2026-09-01' },
     { id: 'usr_fahim', name: 'Fahim Karim', email: 'fahim@qrew.io', platformRole: 'Platform User', status: 'Active', createdAt: '2026-09-10' },
     { id: 'usr_nusrat', name: 'Nusrat Jahan', email: 'nusrat@qrew.io', platformRole: 'Platform User', status: 'Active', createdAt: '2026-09-22' },
-    { id: 'usr_rafiq', name: 'Rafiqul Islam', email: 'rafiq@qrew.io', platformRole: 'Platform User', status: 'Active', createdAt: '2026-10-02' },
-    { id: 'usr_tanvir', name: 'Tanvir Hasan', email: 'tanvir@qrew.io', platformRole: 'Platform User', status: 'Active', createdAt: '2026-10-18' }
+    { id: 'usr_rafiq', name: 'Rafiqul Islam', email: 'rafiq@qrew.io', phone: '+880 1711-234567', platformRole: 'Platform User', status: 'Active', createdAt: '2026-10-02' },
+    { id: 'usr_tanvir', name: 'Tanvir Hasan', email: 'tanvir@qrew.io', platformRole: 'Platform User', status: 'Active', createdAt: '2026-10-18' },
+    { id: 'usr_tariq', name: 'Tariqul Alam', email: 'tariq@apex.com', phone: '+880 1712-987654', platformRole: 'Platform User', status: 'Active', createdAt: '2026-10-01' }
   ],
   tenants: [
     {
@@ -28,8 +29,22 @@ const DEFAULT_DATA = {
       name: 'SST',
       ownerName: 'Rafiqul Islam',
       ownerEmail: 'rafiq@sst.com',
+      phone: '+880 1711-234567',
+      address: 'Port Access Road, Agrabad C/A, Chittagong',
       status: 'Active',
+      plan: 'Enterprise',
       createdAt: '2026-09-12'
+    },
+    {
+      id: 'ten_apex',
+      name: 'Apex Logistics',
+      ownerName: 'Tariqul Alam',
+      ownerEmail: 'tariq@apex.com',
+      phone: '+880 1712-987654',
+      address: 'Gulshan Center Point, Road 90, Gulshan-2, Dhaka',
+      status: 'Active',
+      plan: 'Professional',
+      createdAt: '2026-10-01'
     }
   ],
   offices: [
@@ -48,6 +63,22 @@ const DEFAULT_DATA = {
       location: 'Mongla Port Area, Bagerhat, Khulna',
       status: 'Active',
       createdAt: '2026-09-18'
+    },
+    {
+      id: 'off_dhk_corp',
+      tenantId: 'ten_apex',
+      name: 'Dhaka Corporate Office',
+      location: 'Gulshan-2, Dhaka',
+      status: 'Active',
+      createdAt: '2026-10-05'
+    },
+    {
+      id: 'off_syl_depot',
+      tenantId: 'ten_apex',
+      name: 'Sylhet Regional Depot',
+      location: 'Airport Road, Subidbazar, Sylhet',
+      status: 'Active',
+      createdAt: '2026-10-12'
     }
   ],
   tenantMembers: [
@@ -56,26 +87,36 @@ const DEFAULT_DATA = {
     { id: 'tm_3', tenantId: 'ten_sst', userId: 'usr_nusrat', tenantRole: 'Tenant Member', status: 'Active', joinedAt: '2026-09-25' },
     { id: 'tm_4', tenantId: 'ten_sst', userId: 'usr_tanvir', tenantRole: 'Tenant Member', status: 'Active', joinedAt: '2026-10-05' },
     { id: 'tm_5', tenantId: 'ten_sst', userId: 'usr_mina', tenantRole: 'Tenant Member', status: 'Active', joinedAt: '2026-10-10' },
-    { id: 'tm_6', tenantId: 'ten_sst', userId: 'usr_fahim', tenantRole: 'Tenant Member', status: 'Active', joinedAt: '2026-10-12' }
+    { id: 'tm_6', tenantId: 'ten_sst', userId: 'usr_fahim', tenantRole: 'Tenant Member', status: 'Active', joinedAt: '2026-10-12' },
+    { id: 'tm_7', tenantId: 'ten_apex', userId: 'usr_tariq', tenantRole: 'Tenant Admin', status: 'Active', joinedAt: '2026-10-01' },
+    { id: 'tm_8', tenantId: 'ten_apex', userId: 'usr_fahim', tenantRole: 'Tenant Manager', status: 'Active', joinedAt: '2026-10-05' },
+    { id: 'tm_9', tenantId: 'ten_apex', userId: 'usr_mina', tenantRole: 'Tenant Member', status: 'Active', joinedAt: '2026-10-08' }
   ],
   officeStaff: [
     { id: 'os_1', officeId: 'off_ctg_port', tenantId: 'ten_sst', userId: 'usr_rafiq', officeRole: 'Office Manager', status: 'Active', assignedAt: '2026-09-15' },
     { id: 'os_2', officeId: 'off_ctg_port', tenantId: 'ten_sst', userId: 'usr_jack', officeRole: 'Office Supervisor', status: 'Active', assignedAt: '2026-09-16' },
     { id: 'os_3', officeId: 'off_ctg_port', tenantId: 'ten_sst', userId: 'usr_nusrat', officeRole: 'Office Staff', status: 'Active', assignedAt: '2026-09-26' },
-    { id: 'os_4', officeId: 'off_mgl_port', tenantId: 'ten_sst', userId: 'usr_tanvir', officeRole: 'Office Staff', status: 'Active', assignedAt: '2026-10-06' }
+    { id: 'os_4', officeId: 'off_mgl_port', tenantId: 'ten_sst', userId: 'usr_tanvir', officeRole: 'Office Staff', status: 'Active', assignedAt: '2026-10-06' },
+    { id: 'os_5', officeId: 'off_dhk_corp', tenantId: 'ten_apex', userId: 'usr_tariq', officeRole: 'Office Manager', status: 'Active', assignedAt: '2026-10-05' },
+    { id: 'os_6', officeId: 'off_dhk_corp', tenantId: 'ten_apex', userId: 'usr_fahim', officeRole: 'Operations Lead', status: 'Active', assignedAt: '2026-10-06' },
+    { id: 'os_7', officeId: 'off_syl_depot', tenantId: 'ten_apex', userId: 'usr_mina', officeRole: 'Depot Supervisor', status: 'Active', assignedAt: '2026-10-12' }
   ],
   departments: [
     { id: 'dept_ctg_ops', officeId: 'off_ctg_port', name: 'Port Operations', code: 'OPS', leadName: 'Rafiqul Islam', capacity: 15, status: 'Active', description: 'Container terminal dispatch, berths, and vessel clearance' },
     { id: 'dept_ctg_log', officeId: 'off_ctg_port', name: 'Fleet & Logistics', code: 'LOG', leadName: 'Jack Rahman', capacity: 10, status: 'Active', description: 'Heavy transport logistics, truck fleets, and freight forwarding' },
     { id: 'dept_ctg_sec', officeId: 'off_ctg_port', name: 'Facility Security', code: 'SEC', leadName: 'Nusrat Jahan', capacity: 8, status: 'Active', description: 'CCTV surveillance, entry-exit gate control, and safety protocols' },
     { id: 'dept_ctg_cust', officeId: 'off_ctg_port', name: 'Customs & Compliance', code: 'CST', leadName: 'Tanvir Hasan', capacity: 6, status: 'Active', description: 'Tariff verification, regulatory filings, and inspection oversight' },
-    { id: 'dept_mgl_ops', officeId: 'off_mgl_port', name: 'Maritime Cargo & Dispatch', code: 'MCD', leadName: 'Tanvir Hasan', capacity: 12, status: 'Active', description: 'Mongla jetty cargo operations, lighter vessel coordination, and customs handling' }
+    { id: 'dept_mgl_ops', officeId: 'off_mgl_port', name: 'Maritime Cargo & Dispatch', code: 'MCD', leadName: 'Tanvir Hasan', capacity: 12, status: 'Active', description: 'Mongla jetty cargo operations, lighter vessel coordination, and customs handling' },
+    { id: 'dept_dhk_ops', officeId: 'off_dhk_corp', name: 'Central Logistics Dispatch', code: 'CLD', leadName: 'Tariqul Alam', capacity: 20, status: 'Active', description: 'National freight scheduling, supply chain routing, and vendor management' },
+    { id: 'dept_syl_ops', officeId: 'off_syl_depot', name: 'Regional Cargo & Transit', code: 'RCT', leadName: 'Mina Chowdhury', capacity: 10, status: 'Active', description: 'Northeast zone warehousing, tea and agro cargo logistics' }
   ],
   departmentMembers: [
     { id: 'dm_1', deptId: 'dept_ctg_ops', userId: 'usr_rafiq', deptRole: 'Department Lead', shift: 'Morning (08:00 - 16:00)', status: 'On Duty' },
     { id: 'dm_2', deptId: 'dept_ctg_ops', userId: 'usr_nusrat', deptRole: 'Operations Specialist', shift: 'Morning (08:00 - 16:00)', status: 'On Duty' },
     { id: 'dm_3', deptId: 'dept_ctg_log', userId: 'usr_jack', deptRole: 'Logistics Supervisor', shift: 'Evening (14:00 - 22:00)', status: 'Upcoming' },
-    { id: 'dm_4', deptId: 'dept_ctg_sec', userId: 'usr_tanvir', deptRole: 'Security Officer', shift: 'Night (22:00 - 06:00)', status: 'Off Duty' }
+    { id: 'dm_4', deptId: 'dept_ctg_sec', userId: 'usr_tanvir', deptRole: 'Security Officer', shift: 'Night (22:00 - 06:00)', status: 'Off Duty' },
+    { id: 'dm_5', deptId: 'dept_dhk_ops', userId: 'usr_tariq', deptRole: 'Department Lead', shift: 'Morning (08:00 - 16:00)', status: 'On Duty' },
+    { id: 'dm_6', deptId: 'dept_syl_ops', userId: 'usr_mina', deptRole: 'Department Lead', shift: 'Morning (08:00 - 16:00)', status: 'On Duty' }
   ],
   officeConfigs: {
     'off_ctg_port': {
@@ -101,6 +142,30 @@ const DEFAULT_DATA = {
       shifts: ['Morning (08:00 - 16:00)', 'Evening (14:00 - 22:00)'],
       checkInGrace: '15 mins',
       accessControlMode: 'Biometric Smart Access'
+    },
+    'off_dhk_corp': {
+      code: 'DHK-CORP-01',
+      tier: 'Tier 1 Headquarters',
+      floorArea: '14,000 sq ft',
+      maxOccupancy: 90,
+      operatingHours: '08:00 - 20:00 (2 Shifts)',
+      primaryContact: '+880 2 9880001',
+      emergencyContact: '+880 2 9880009',
+      shifts: ['Morning (08:00 - 16:00)', 'Evening (14:00 - 22:00)'],
+      checkInGrace: '15 mins',
+      accessControlMode: 'Smart Card Access'
+    },
+    'off_syl_depot': {
+      code: 'SYL-DEP-02',
+      tier: 'Tier 2 Regional Facility',
+      floorArea: '9,500 sq ft',
+      maxOccupancy: 45,
+      operatingHours: '24/7 Continuous Operations',
+      primaryContact: '+880 821 710001',
+      emergencyContact: '+880 821 710009',
+      shifts: ['Morning (08:00 - 16:00)', 'Night (22:00 - 06:00)'],
+      checkInGrace: '15 mins',
+      accessControlMode: 'Biometric Access'
     }
   },
   memberTasks: [
@@ -235,6 +300,386 @@ const DEFAULT_DATA = {
       description: 'Provisioned organization SST for Rafiqul Islam',
       timestamp: '2026-09-12 09:00:00'
     }
+  ],
+  operationalFiles: [
+    {
+      id: 'prj_ctg_01',
+      type: 'project',
+      fileCode: 'PRJ-CTG-0042',
+      title: 'MV Meghna Harmony - Berth 4 Discharge & Port Call',
+      officeId: 'off_ctg_port',
+      tenantId: 'ten_sst',
+      clientName: 'Apex Shipping Lines Ltd.',
+      clientCode: 'CLI-APX-88',
+      billingTerms: 'Net 30',
+      status: 'In-Progress',
+      vesselName: 'MV Meghna Harmony',
+      portCall: 'Chittagong Port',
+      terminal: 'NCT Berth 4',
+      voyageNo: 'V-2026-08',
+      grt: 3500,
+      nrt: 1800,
+      arrivalDate: '2026-11-20',
+      berthingDate: '2026-11-21',
+      departureDate: '2026-11-25',
+      scheduledDates: '2026-11-20 to 2026-11-25',
+      defaultDeliverables: [
+        { name: 'Harbor Pilotage & Vessel Escort', token: 'PILOT_FEE', equation: '1200.00' },
+        { name: 'Berth Clearance & Port Authority Dues', token: 'BERTH_PERMIT', equation: '800.00' },
+        { name: 'Gantry Crane Operations (10 hrs)', token: 'CRANE_OPS', equation: '= 10 * 350' },
+        { name: 'Container Terminal Yard Storage', token: 'TERMINAL_FEE', equation: '1500.00' }
+      ]
+    },
+    {
+      id: 'prj_ctg_02',
+      type: 'project',
+      fileCode: 'PRJ-CTG-0055',
+      title: 'MV Banglar Joy - Dredging Supervision & Cargo Discharge',
+      officeId: 'off_ctg_port',
+      tenantId: 'ten_sst',
+      clientName: 'Pacific Ocean Transport Inc.',
+      clientCode: 'CLI-POT-42',
+      billingTerms: 'Due on Receipt',
+      status: 'Scheduled',
+      vesselName: 'MV Banglar Joy',
+      portCall: 'Chittagong Port',
+      terminal: 'CCT Berth 2',
+      voyageNo: 'V-2026-11',
+      grt: 4200,
+      nrt: 2150,
+      arrivalDate: '2026-12-01',
+      berthingDate: '2026-12-02',
+      departureDate: '2026-12-07',
+      scheduledDates: '2026-12-01 to 2026-12-10',
+      defaultDeliverables: [
+        { name: 'Rapid Response Harbor Tugboat Fleet', token: 'DISPATCH_BASE', equation: '3200.00' },
+        { name: 'Under-Hull Diving Inspection Crew', token: 'DIVER_CREW', equation: '1400.00' }
+      ]
+    },
+    {
+      id: 'prj_mgl_02',
+      type: 'project',
+      fileCode: 'PRJ-MGL-0105',
+      title: 'MV Mongla Express - Jetty Towage & Handling',
+      officeId: 'off_mgl_port',
+      tenantId: 'ten_sst',
+      clientName: 'Bengal Maritime Freight Ltd.',
+      clientCode: 'CLI-BMF-10',
+      billingTerms: 'Net 15',
+      status: 'Scheduled',
+      vesselName: 'MV Mongla Express',
+      portCall: 'Mongla Port',
+      terminal: 'Jetty 5',
+      voyageNo: 'V-2026-03',
+      grt: 2800,
+      nrt: 1400,
+      arrivalDate: '2026-11-28',
+      berthingDate: '2026-11-29',
+      departureDate: '2026-12-04',
+      scheduledDates: '2026-11-28 to 2026-12-04',
+      defaultDeliverables: [
+        { name: 'Lighter Barge Towage & Jetty Shunting', token: 'LIGHTER_TOW', equation: '1850.00' },
+        { name: 'Mongla Port Basin Wharfage Surcharge', token: 'WHARF_CHARGE', equation: '650.00' }
+      ]
+    },
+    {
+      id: 'prod_stevedoring_std',
+      type: 'product',
+      fileCode: 'PROD-STEVE-20',
+      title: 'Standard 20ft Container Stevedoring',
+      officeId: 'off_ctg_port',
+      tenantId: 'ten_sst',
+      clientName: 'Apex Shipping Lines Ltd.',
+      clientCode: 'CLI-APX-88',
+      billingTerms: 'Net 30',
+      status: 'Active',
+      sku: 'SKU-STEVE-20',
+      baseUnitPrice: 350.00,
+      stockOnHand: 'Unlimited Service',
+      defaultDeliverables: [
+        { name: 'Standard 20ft Container Stevedoring (Unit)', token: 'UNIT_STEVEDORE', equation: '350.00' },
+        { name: 'Quayside Handling Tariff', token: 'QUAY_TARIFF', equation: '120.00' }
+      ]
+    },
+    {
+      id: 'prod_gantry_block',
+      type: 'product',
+      fileCode: 'PROD-CRANE-10H',
+      title: 'Gantry Heavy-Lift Crane Block (10h Package)',
+      officeId: 'off_ctg_port',
+      tenantId: 'ten_sst',
+      clientName: 'Pacific Ocean Transport Inc.',
+      clientCode: 'CLI-POT-42',
+      billingTerms: 'Due on Receipt',
+      status: 'Active',
+      sku: 'SKU-CRANE-10H',
+      baseUnitPrice: 3500.00,
+      stockOnHand: '12 Available',
+      defaultDeliverables: [
+        { name: 'Gantry Heavy-Lift Crane Block (10h Package)', token: 'CRANE_BLOCK', equation: '3500.00' },
+        { name: 'Operator & Rigging Certification Fee', token: 'RIG_CERT', equation: '450.00' }
+      ]
+    }
+  ],
+  premadeDeliverables: [
+    { token: 'PILOT_FEE', name: 'Harbor Pilotage & Vessel Escort', equation: '1200.00', category: 'Navigation & Port' },
+    { token: 'WHARFAGE_FEE', name: 'Wharfage Dues & Quay Access', equation: '850.00', category: 'Navigation & Port' },
+    { token: 'CRANE_OPS', name: 'Gantry Heavy-Lift Crane (10 hrs)', equation: '= 10 * 350', category: 'Stevedoring & Cargo' },
+    { token: 'TERMINAL_FEE', name: 'Container Terminal Yard Storage', equation: '1500.00', category: 'Stevedoring & Cargo' },
+    { token: 'CUSTOMS_CLR', name: 'Customs Regulatory Document Clearance', equation: '450.00', category: 'Compliance & Legal' },
+    { token: 'TOWAGE_DISP', name: 'Emergency Harbor Towage Assistance', equation: '2200.00', category: 'Emergency Services' },
+    { token: 'MOORING_FEE', name: 'Vessel Berthing & Line Handlers', equation: '400.00', category: 'Navigation & Port' },
+    { token: 'INSPECT_CERT', name: 'Maritime Dangerous Goods Compliance Signoff', equation: '650.00', category: 'Compliance & Legal' }
+  ],
+  invoiceTemplates: [
+    {
+      id: 'tpl_pda',
+      officeId: 'off_ctg_port',
+      tenantId: 'ten_sst',
+      name: 'PDA',
+      description: 'Proforma Disbursement Account for Chittagong Port calls',
+      code: 'PDA-2026-001',
+      tag: 'STANDARD',
+      isDefault: true,
+      status: 'Active',
+      currency: 'USD',
+      currencySymbol: '$',
+      updatedAt: 'Nov 19, 2026',
+      createdAt: '2026-10-10',
+      headerFields: [
+        { key: 'NAME', label: 'Name', value: 'MV Banglar Samriddhi Port Call' },
+        { key: 'STATUS', label: 'Status', value: 'Active' },
+        { key: 'CLIENTID', label: 'Client', value: 'Apex Shipping Lines Ltd.' },
+        { key: 'TERMINAL', label: 'Terminal', value: 'NCT Berth 4' },
+        { key: 'VOYAGE_NO', label: 'Voyage No', value: 'V-2026-08' },
+        { key: 'PORT', label: 'Port', value: 'Chittagong Port' },
+        { key: 'ARRIVAL', label: 'Arrival', value: '2026-11-20' },
+        { key: 'NRT', label: 'NRT', value: '1800' },
+        { key: 'BERTHING', label: 'Berthing', value: '2026-11-21' },
+        { key: 'GRT', label: 'GRT', value: '3500' },
+        { key: 'DEPARTURE', label: 'Departure', value: '2026-11-25' },
+        { key: 'NAME_OF_VESSEL', label: 'Name Of Vessel', value: 'MV Banglar Samriddhi' }
+      ],
+      globalConstants: {
+        DOLLAR_RATE: 121,
+        PORT_DUES_PER_GRT: 0.31,
+        IN_OUT_WARD: 2500,
+        MMD: 1150,
+        LEVY_FUND_BDT: 2000,
+        LIGHT_DUES_PER_NRT: 12.50,
+        NOC: 1150,
+        WAIVER: 2500,
+        SOURCE_TAX_RATE: 0.08
+      },
+      localConstants: {
+        AGENCY_BASE: 500.00
+      },
+      sections: [
+        {
+          id: 'sec_port_tariff',
+          title: 'AS PER PORT TARIFF',
+          color: 'green',
+          rows: [
+            { id: 'r_port_1', token: 'PORT_DUES', name: 'PORT DUES', equation: '0', sl: 1, editable: 'NOT EDITABLE' },
+            { id: 'r_port_2', token: 'PILOT', name: 'PILOT-1 UNIT MANDATORY PAY', equation: '1230', sl: 2, editable: 'NOT EDITABLE' },
+            { id: 'r_port_3', token: 'TUGBOAT', name: 'PORT TUG HIRE 1 UNIT MANDATORY PAY', equation: '800', sl: 3, editable: 'NOT EDITABLE' }
+          ],
+          charges: [
+            { id: 'c_port_vat', token: 'ON_1_VAT', name: 'Vat', equation: '0', editable: 'NOT EDITABLE' }
+          ],
+          subtotal: { token: 'SEC_PORT_TARIFF_TOTAL', label: 'Section Total', equation: '= PORT_DUES + PILOT + TUGBOAT' }
+        },
+        {
+          id: 'sec_as_tariff',
+          title: 'AS PER TARIFF',
+          color: 'blue',
+          rows: [
+            { id: 'r_tar_1', token: 'LEVY_FUND', name: 'Levy Fund', equation: '16.53', sl: 4, editable: 'NOT EDITABLE' },
+            { id: 'r_tar_2', token: 'LIGHT_DUES', name: 'Light Dues', equation: '0', sl: 5, editable: 'NOT EDITABLE' },
+            { id: 'r_tar_3', token: 'IN_OUT_MMD_NOC', name: 'IN /OUT WARD AND MMD NOC CHARGE', equation: '30.17', sl: 6, editable: 'NOT EDITABLE' },
+            { id: 'r_tar_4', token: 'WAIVER_CLEARANCE', name: 'Waiver Clearance', equation: '20.66', sl: 7, editable: 'NOT EDITABLE' }
+          ],
+          charges: [],
+          subtotal: { token: 'SEC_AS_TARIFF_TOTAL', label: 'Section Total', equation: '= LEVY_FUND + LIGHT_DUES + IN_OUT_MMD_NOC + WAIVER_CLEARANCE' }
+        },
+        {
+          id: 'sec_private',
+          title: 'PRIVATE SERVICE',
+          color: 'orange',
+          rows: [
+            { id: 'r_pvt_1', token: 'PRIVATE_PILOT', name: 'PRIVATE PILOT IN/OUT WARD', equation: '0', sl: 8, editable: 'NOT EDITABLE' },
+            { id: 'r_pvt_2', token: 'TUG_BOAT', name: 'TUG BOAT 2 UNITS 2200-2400 HP BERTHING & UNBERTHING', equation: '0', sl: 9, editable: 'NOT EDITABLE' },
+            { id: 'r_pvt_3', token: 'SOURCE_TAX', name: 'Source Tax', equation: '0', sl: 10, editable: 'NOT EDITABLE' },
+            { id: 'r_pvt_4', token: 'AGENCY_FEE', name: 'Agency Fee', equation: '0', sl: 11, editable: 'NOT EDITABLE' }
+          ],
+          charges: [
+            { id: 'c_pvt_st', token: 'PVT_SOURCE_TAX', name: 'Source Tax', equation: '0', editable: 'NOT EDITABLE' },
+            { id: 'c_pvt_vat', token: 'PVT_VAT', name: 'Vat', equation: '0', editable: 'NOT EDITABLE' }
+          ],
+          subtotal: { token: 'SEC_PRIVATE_TOTAL', label: 'Section Total', equation: '= PRIVATE_PILOT + TUG_BOAT + SOURCE_TAX + AGENCY_FEE' }
+        }
+      ],
+      grandTotal: {
+        token: 'TOTAL',
+        label: 'TOTAL',
+        equation: '= SEC_PORT_TARIFF_TOTAL + SEC_AS_TARIFF_TOTAL + SEC_PRIVATE_TOTAL'
+      }
+    },
+    {
+      id: 'tpl_fda',
+      officeId: 'off_ctg_port',
+      tenantId: 'ten_sst',
+      name: 'FDA',
+      description: 'Final Disbursement Account for completed vessel clearance',
+      code: 'FDA-2026-001',
+      tag: 'STANDARD',
+      isDefault: false,
+      status: 'Active',
+      currency: 'USD',
+      currencySymbol: '$',
+      updatedAt: 'Oct 22, 2026',
+      createdAt: '2026-09-15',
+      headerFields: [
+        { key: 'NAME', label: 'Name', value: 'Final Disbursement Clearance' },
+        { key: 'STATUS', label: 'Status', value: 'Completed' },
+        { key: 'CLIENTID', label: 'Client', value: 'Apex Shipping Lines Ltd.' },
+        { key: 'TERMINAL', label: 'Terminal', value: 'NCT Berth 4' },
+        { key: 'VOYAGE_NO', label: 'Voyage No', value: 'V-2026-07' },
+        { key: 'PORT', label: 'Port', value: 'Chittagong Port' },
+        { key: 'ARRIVAL', label: 'Arrival', value: '2026-10-18' },
+        { key: 'NRT', label: 'NRT', value: '2100' },
+        { key: 'BERTHING', label: 'Berthing', value: '2026-10-19' },
+        { key: 'GRT', label: 'GRT', value: '4200' },
+        { key: 'DEPARTURE', label: 'Departure', value: '2026-10-22' },
+        { key: 'NAME_OF_VESSEL', label: 'Name Of Vessel', value: 'MV Banglar Agradoot' }
+      ],
+      globalConstants: {
+        DOLLAR_RATE: 121,
+        PORT_DUES_PER_GRT: 0.31,
+        IN_OUT_WARD: 2500,
+        MMD: 1150
+      },
+      localConstants: {},
+      sections: [
+        {
+          id: 'sec_fda_port',
+          title: 'AS PER PORT TARIFF',
+          color: 'green',
+          rows: [
+            { id: 'r_fda_1', token: 'FDA_PORT_DUES', name: 'PORT DUES', equation: '1302', sl: 1, editable: 'NOT EDITABLE' },
+            { id: 'r_fda_2', token: 'FDA_PILOT', name: 'PILOT-1 UNIT MANDATORY PAY', equation: '1230', sl: 2, editable: 'NOT EDITABLE' }
+          ],
+          charges: [],
+          subtotal: { token: 'SEC_FDA_PORT_TOTAL', label: 'Section Total', equation: '= FDA_PORT_DUES + FDA_PILOT' }
+        }
+      ],
+      grandTotal: {
+        token: 'TOTAL',
+        label: 'TOTAL',
+        equation: '= SEC_FDA_PORT_TOTAL'
+      }
+    },
+    {
+      id: 'tpl_expense1',
+      officeId: 'off_ctg_port',
+      tenantId: 'ten_sst',
+      name: 'expense1',
+      description: 'Standard operational field expense billing',
+      code: 'EXPENSE1-2026-001',
+      tag: 'STANDARD',
+      isDefault: false,
+      status: 'Active',
+      currency: 'USD',
+      currencySymbol: '$',
+      updatedAt: 'Oct 22, 2026',
+      createdAt: '2026-09-20',
+      headerFields: [
+        { key: 'NAME', label: 'Name', value: 'Fleet Expense Allocation' },
+        { key: 'STATUS', label: 'Status', value: 'Active' },
+        { key: 'CLIENTID', label: 'Client', value: 'General Port Fleet' },
+        { key: 'TERMINAL', label: 'Terminal', value: 'Fleet Anchorage B' },
+        { key: 'VOYAGE_NO', label: 'Voyage No', value: 'EXP-2026-03' },
+        { key: 'PORT', label: 'Port', value: 'Chittagong Port' },
+        { key: 'ARRIVAL', label: 'Arrival', value: '2026-10-15' },
+        { key: 'NRT', label: 'NRT', value: '950' },
+        { key: 'BERTHING', label: 'Berthing', value: '2026-10-16' },
+        { key: 'GRT', label: 'GRT', value: '1850' },
+        { key: 'DEPARTURE', label: 'Departure', value: '2026-10-22' },
+        { key: 'NAME_OF_VESSEL', label: 'Name Of Vessel', value: 'MT Chittagong Pioneer' }
+      ],
+      globalConstants: {
+        DOLLAR_RATE: 121
+      },
+      localConstants: {},
+      sections: [
+        {
+          id: 'sec_exp_1',
+          title: 'OPERATIONAL EXPENSES',
+          color: 'blue',
+          rows: [
+            { id: 'r_exp_1', token: 'FUEL_COST', name: 'Tugboat Marine Diesel Bunkering', equation: '2400', sl: 1, editable: 'EDITABLE' },
+            { id: 'r_exp_2', token: 'CREW_ALLOW', name: 'Deck Crew Shift Allowance', equation: '650', sl: 2, editable: 'EDITABLE' }
+          ],
+          charges: [],
+          subtotal: { token: 'SEC_EXP_TOTAL', label: 'Section Total', equation: '= FUEL_COST + CREW_ALLOW' }
+        }
+      ],
+      grandTotal: {
+        token: 'TOTAL',
+        label: 'TOTAL',
+        equation: '= SEC_EXP_TOTAL'
+      }
+    },
+    {
+      id: 'tpl_template11',
+      officeId: 'off_ctg_port',
+      tenantId: 'ten_sst',
+      name: 'template11',
+      description: 'Standard container freight retainer billing',
+      code: 'INV-26-001',
+      tag: 'STANDARD',
+      isDefault: false,
+      status: 'Active',
+      currency: 'USD',
+      currencySymbol: '$',
+      updatedAt: 'Nov 19, 2026',
+      createdAt: '2026-10-01',
+      headerFields: [
+        { key: 'NAME', label: 'Name', value: 'Container Freight Retainer' },
+        { key: 'STATUS', label: 'Status', value: 'Active' },
+        { key: 'CLIENTID', label: 'Client', value: 'Pacific Ocean Transport Inc.' },
+        { key: 'TERMINAL', label: 'Terminal', value: 'CCT Berth 2' },
+        { key: 'VOYAGE_NO', label: 'Voyage No', value: 'V-2026-11' },
+        { key: 'PORT', label: 'Port', value: 'Chittagong Port' },
+        { key: 'ARRIVAL', label: 'Arrival', value: '2026-11-12' },
+        { key: 'NRT', label: 'NRT', value: '2400' },
+        { key: 'BERTHING', label: 'Berthing', value: '2026-11-13' },
+        { key: 'GRT', label: 'GRT', value: '4800' },
+        { key: 'DEPARTURE', label: 'Departure', value: '2026-11-18' },
+        { key: 'NAME_OF_VESSEL', label: 'Name Of Vessel', value: 'MV Pacific Voyager' }
+      ],
+      globalConstants: {
+        DOLLAR_RATE: 121
+      },
+      localConstants: {},
+      sections: [
+        {
+          id: 'sec_t11_1',
+          title: 'AS PER TARIFF',
+          color: 'green',
+          rows: [
+            { id: 'r_t11_1', token: 'RETAINER_FEE', name: 'Quarterly Terminal Access Retainer', equation: '5000', sl: 1, editable: 'EDITABLE' }
+          ],
+          charges: [],
+          subtotal: { token: 'SEC_T11_TOTAL', label: 'Section Total', equation: '= RETAINER_FEE' }
+        }
+      ],
+      grandTotal: {
+        token: 'TOTAL',
+        label: 'TOTAL',
+        equation: '= SEC_T11_TOTAL'
+      }
+    }
   ]
 };
 
@@ -253,8 +698,8 @@ class DataStore {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        // Strict enforcement: only 1 tenant named SST and office includes Mongla Port Office
-        if (!parsed.tenants || parsed.tenants.length !== 1 || parsed.tenants[0].name !== 'SST' || parsed.tenants[0].id !== 'ten_sst' || !parsed.offices || !parsed.offices.some(o => o.name === 'Mongla Port Office')) {
+        // Reset only if the stored shape is unusable (bump STORAGE_KEY when the seed changes)
+        if (!Array.isArray(parsed.tenants) || !Array.isArray(parsed.offices) || !Array.isArray(parsed.users)) {
           return this.reset();
         }
         // Backward-compatibility guarantee: ensure new properties exist
@@ -263,6 +708,9 @@ class DataStore {
         if (!parsed.officeConfigs || Object.keys(parsed.officeConfigs).length === 0) parsed.officeConfigs = JSON.parse(JSON.stringify(DEFAULT_DATA.officeConfigs || {}));
         if (!parsed.memberTasks || parsed.memberTasks.length === 0) parsed.memberTasks = JSON.parse(JSON.stringify(DEFAULT_DATA.memberTasks || []));
         if (!parsed.memberActivity || parsed.memberActivity.length === 0) parsed.memberActivity = JSON.parse(JSON.stringify(DEFAULT_DATA.memberActivity || []));
+        if (!parsed.operationalFiles || parsed.operationalFiles.length === 0) parsed.operationalFiles = JSON.parse(JSON.stringify(DEFAULT_DATA.operationalFiles || []));
+        if (!parsed.premadeDeliverables || parsed.premadeDeliverables.length === 0) parsed.premadeDeliverables = JSON.parse(JSON.stringify(DEFAULT_DATA.premadeDeliverables || []));
+        if (!parsed.invoiceTemplates || parsed.invoiceTemplates.length === 0) parsed.invoiceTemplates = JSON.parse(JSON.stringify(DEFAULT_DATA.invoiceTemplates || []));
         return parsed;
       }
     } catch (e) {
@@ -292,6 +740,20 @@ class DataStore {
 
   // --- Current User ---
   getCurrentUser() {
+    return this.data.currentUser;
+  }
+
+  setCurrentUser(userId) {
+    const user = this.data.users.find(u => u.id === userId);
+    if (!user) return null;
+    this.data.currentUser = {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      platformRole: user.platformRole,
+      avatar: user.name.trim().charAt(0).toUpperCase()
+    };
+    this.save();
     return this.data.currentUser;
   }
 
@@ -367,7 +829,7 @@ class DataStore {
     };
   }
 
-  createTenant({ name, ownerName, ownerEmail }) {
+  createTenant({ name, ownerName, ownerEmail, plan, status }) {
     const id = 'ten_' + name.toLowerCase().replace(/[^a-z0-9]/g, '_').substring(0, 16) + '_' + Math.floor(Math.random() * 1000);
     const date = new Date().toISOString().split('T')[0];
     
@@ -396,7 +858,8 @@ class DataStore {
       name,
       ownerName: user.name,
       ownerEmail: user.email,
-      status: 'Active',
+      status: status || 'Active',
+      plan: plan || 'Enterprise',
       createdAt: date
     };
 
@@ -1354,6 +1817,208 @@ class DataStore {
     if (this.data.memberActivity.length > 50) this.data.memberActivity.pop();
     this.save();
     return newActivity;
+  }
+
+  // Operational Files (Projects & Products)
+  getOperationalFiles(officeId = null, type = null) {
+    if (!this.data.operationalFiles) this.data.operationalFiles = [];
+    return this.data.operationalFiles.filter(f => {
+      const matchOffice = !officeId || f.officeId === officeId;
+      const matchType = !type || type === 'all' || f.type === type;
+      return matchOffice && matchType;
+    });
+  }
+
+  getOperationalFileById(fileId) {
+    if (!this.data.operationalFiles) this.data.operationalFiles = [];
+    return this.data.operationalFiles.find(f => f.id === fileId) || null;
+  }
+
+  // Premade Deliverables Library
+  getPremadeDeliverables() {
+    if (!this.data.premadeDeliverables) this.data.premadeDeliverables = [];
+    return JSON.parse(JSON.stringify(this.data.premadeDeliverables));
+  }
+
+  // Invoice Templates
+  getInvoiceTemplates(officeId = null) {
+    if (!this.data.invoiceTemplates) this.data.invoiceTemplates = [];
+    let list = this.data.invoiceTemplates;
+    if (officeId) {
+      list = list.filter(t => t.officeId === officeId);
+    }
+    return JSON.parse(JSON.stringify(list));
+  }
+
+  getInvoiceTemplateById(templateId) {
+    if (!this.data.invoiceTemplates) this.data.invoiceTemplates = [];
+    const found = this.data.invoiceTemplates.find(t => t.id === templateId);
+    return found ? JSON.parse(JSON.stringify(found)) : null;
+  }
+
+  createInvoiceTemplate(officeId, templateData) {
+    if (!this.data.invoiceTemplates) this.data.invoiceTemplates = [];
+    const office = this.getOfficeById(officeId);
+    const tenantId = office ? office.tenantId : 'ten_sst';
+    const id = 'tpl_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 4);
+    
+    // Auto-generate code if missing
+    const count = this.data.invoiceTemplates.filter(t => t.officeId === officeId).length + 1;
+    const prefix = office ? office.name.substring(0, 3).toUpperCase() : 'OFF';
+    const code = templateData.code || `SST-${prefix}-INV-${String(count).padStart(2, '0')}`;
+    
+    // If setting as default, clear others in this office
+    if (templateData.isDefault) {
+      this.data.invoiceTemplates.forEach(t => {
+        if (t.officeId === officeId) t.isDefault = false;
+      });
+    }
+
+    const newTemplate = {
+      id,
+      officeId,
+      tenantId,
+      name: templateData.name || 'Untitled Invoice Template',
+      code,
+      status: templateData.status || 'Active',
+      isDefault: Boolean(templateData.isDefault),
+      currency: templateData.currency || 'USD',
+      currencySymbol: templateData.currencySymbol || '$',
+      clientName: templateData.clientName || '',
+      clientCode: templateData.clientCode || '',
+      billingTerms: templateData.billingTerms || 'Net 30',
+      sourceFileId: templateData.sourceFileId || null,
+      sourceFileType: templateData.sourceFileType || null,
+      createdAt: new Date().toISOString().split('T')[0],
+      updatedAt: new Date().toISOString().split('T')[0],
+      globalConstants: templateData.globalConstants || { BASE_VAT: 0.15, PORT_SURCHARGE: 0.05, DOLLAR_RATE: 120.50 },
+      localConstants: templateData.localConstants || { SETUP_FEE: 250.00 },
+      sections: templateData.sections || [
+        {
+          id: 'sec_1',
+          title: 'Section 1: General Deliverables',
+          rows: [
+            { id: 'r1', token: 'ITEM_1', name: 'Primary Operational Service', equation: '1000.00' }
+          ],
+          subtotal: { token: 'SEC1_TOTAL', label: 'Section Total', equation: '= ITEM_1' }
+        }
+      ],
+      grandTotal: templateData.grandTotal || {
+        token: 'GRAND_TOTAL',
+        label: '*** GRAND TOTAL (Balance Due)',
+        equation: '= SEC1_TOTAL * (1 + BASE_VAT)'
+      }
+    };
+
+    this.data.invoiceTemplates.unshift(newTemplate);
+    this.addAuditLog(
+      'CREATE_TEMPLATE',
+      'Invoice Template',
+      newTemplate.id,
+      `Created invoice template "${newTemplate.name}" (${newTemplate.code}) for office ${office ? office.name : officeId}`
+    );
+    this.save();
+    return JSON.parse(JSON.stringify(newTemplate));
+  }
+
+  updateInvoiceTemplate(id, templateData) {
+    if (!this.data.invoiceTemplates) this.data.invoiceTemplates = [];
+    const idx = this.data.invoiceTemplates.findIndex(t => t.id === id);
+    if (idx === -1) throw new Error(`Invoice template ${id} not found.`);
+
+    const existing = this.data.invoiceTemplates[idx];
+    const officeId = existing.officeId;
+
+    if (templateData.isDefault && !existing.isDefault) {
+      this.data.invoiceTemplates.forEach(t => {
+        if (t.officeId === officeId && t.id !== id) t.isDefault = false;
+      });
+    }
+
+    const updated = {
+      ...existing,
+      ...templateData,
+      id,
+      officeId,
+      updatedAt: new Date().toISOString().split('T')[0]
+    };
+
+    this.data.invoiceTemplates[idx] = updated;
+    this.addAuditLog(
+      'UPDATE_TEMPLATE',
+      'Invoice Template',
+      id,
+      `Updated invoice template "${updated.name}" (${updated.code})`
+    );
+    this.save();
+    return JSON.parse(JSON.stringify(updated));
+  }
+
+  duplicateInvoiceTemplate(id) {
+    const original = this.getInvoiceTemplateById(id);
+    if (!original) throw new Error(`Invoice template ${id} not found.`);
+
+    const count = this.data.invoiceTemplates.filter(t => t.officeId === original.officeId).length + 1;
+    const clonedData = JSON.parse(JSON.stringify(original));
+    clonedData.name = `${original.name} (Copy)`;
+    clonedData.code = `${original.code}-CPY${count}`;
+    clonedData.isDefault = false;
+
+    return this.createInvoiceTemplate(original.officeId, clonedData);
+  }
+
+  deleteInvoiceTemplate(id) {
+    if (!this.data.invoiceTemplates) return false;
+    const idx = this.data.invoiceTemplates.findIndex(t => t.id === id);
+    if (idx === -1) return false;
+
+    const removed = this.data.invoiceTemplates.splice(idx, 1)[0];
+    this.addAuditLog(
+      'DELETE_TEMPLATE',
+      'Invoice Template',
+      id,
+      `Deleted invoice template "${removed.name}" (${removed.code})`
+    );
+    this.save();
+    return true;
+  }
+
+  archiveInvoiceTemplate(id) {
+    const updated = this.updateInvoiceTemplate(id, { status: 'Archived' });
+    this.addAuditLog(
+      'ARCHIVE_TEMPLATE',
+      'Invoice Template',
+      id,
+      `Archived invoice template "${updated.name}" (${updated.code})`
+    );
+    return updated;
+  }
+
+  unarchiveInvoiceTemplate(id) {
+    const updated = this.updateInvoiceTemplate(id, { status: 'Active' });
+    this.addAuditLog(
+      'UNARCHIVE_TEMPLATE',
+      'Invoice Template',
+      id,
+      `Restored invoice template "${updated.name}" (${updated.code}) to active status`
+    );
+    return updated;
+  }
+
+  setDefaultInvoiceTemplate(officeId, id) {
+    if (!this.data.invoiceTemplates) return;
+    this.data.invoiceTemplates.forEach(t => {
+      if (t.officeId === officeId) {
+        t.isDefault = (t.id === id);
+      }
+    });
+    this.addAuditLog(
+      'SET_DEFAULT_TEMPLATE',
+      'Invoice Template',
+      id,
+      `Set invoice template ${id} as default for office ${officeId}`
+    );
+    this.save();
   }
 }
 

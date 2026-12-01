@@ -14,6 +14,7 @@ const QrewUI = (() => {
     audit: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
     search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
     plus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`,
+    minus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>`,
     edit: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>`,
     trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
     close: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
@@ -26,6 +27,9 @@ const QrewUI = (() => {
     info: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
     alert: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
     power: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>`,
+    pause: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`,
+    play: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
+    phone: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
     check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
     refresh: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>`,
     settings: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
@@ -37,6 +41,10 @@ const QrewUI = (() => {
     invoice: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-1.5 3 1.5 3-1.5 3 1.5 3-1.5 3 1.5V4a2 2 0 0 0-2-2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="12" y2="15"/></svg>`,
     activity: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
     layers: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+<<<<<<< HEAD:js/components.js
+=======
+    globe: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+>>>>>>> ecommerce-source/e-commerce:core/ui.js
     folder: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`,
     folderClosed: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`,
     folderOpen: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>`,
@@ -45,16 +53,32 @@ const QrewUI = (() => {
     expand: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>`,
     collapse: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" x2="21" y1="10" y2="3"/><line x1="3" x2="10" y1="21" y2="14"/></svg>`,
     moreHorizontal: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>`,
+<<<<<<< HEAD:js/components.js
     moreVertical: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>`
+=======
+    moreVertical: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>`,
+    archive: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>`,
+    sun: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
+    moon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+    eye: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    camera: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`
+>>>>>>> ecommerce-source/e-commerce:core/ui.js
   };
 
   const getIcon = (name) => ICONS[name] || '';
 
   // Badges
   const statusBadge = (status) => {
-    const isAct = status === 'Active';
-    const cls = isAct ? 'badge-active' : 'badge-suspended';
-    return `<span class="badge ${cls}"><span class="badge-dot"></span>${escapeHtml(status)}</span>`;
+    const s = (status || 'Active').toLowerCase();
+    let cls = 'badge-active';
+    if (s === 'active') cls = 'badge-active';
+    else if (s === 'trial') cls = 'badge-trial';
+    else if (s === 'pending') cls = 'badge-pending';
+    else if (s === 'expired') cls = 'badge-expired';
+    else if (s === 'suspended') cls = 'badge-suspended';
+    else if (s === 'cancelled') cls = 'badge-cancelled';
+    else cls = 'badge-suspended';
+    return `<span class="badge ${cls}"><span class="badge-dot"></span>${escapeHtml(status || 'Active')}</span>`;
   };
 
   const roleBadge = (roleName, level = 'tenant') => {
@@ -70,7 +94,7 @@ const QrewUI = (() => {
   };
 
   // Toast System
-  const showToast = (message, type = 'success', duration = 3200) => {
+  const showToast = (message, type = 'success', duration = 3200, action = null) => {
     let container = document.getElementById('toast-container');
     if (!container) {
       container = document.createElement('div');
@@ -85,11 +109,29 @@ const QrewUI = (() => {
     let icon = getIcon('check');
     if (type === 'danger') icon = getIcon('alert');
     if (type === 'info') icon = getIcon('info');
+    if (type === 'warning') icon = getIcon('alert');
+
+    let actionBtnHtml = '';
+    if (action && action.label) {
+      actionBtnHtml = `<button type="button" class="toast-action-btn" style="margin-left:auto;background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font-weight:600;font-size:12px;padding:2px 6px;border-radius:2px;">${escapeHtml(action.label)}</button>`;
+    }
 
     toast.innerHTML = `
       <span style="display:flex;align-items:center;">${icon}</span>
       <span>${escapeHtml(message)}</span>
+      ${actionBtnHtml}
     `;
+
+    if (action && action.onClick) {
+      const btn = toast.querySelector('.toast-action-btn');
+      if (btn) {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          action.onClick();
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        };
+      }
+    }
 
     container.appendChild(toast);
 
@@ -103,7 +145,7 @@ const QrewUI = (() => {
   };
 
   // Modal System
-  const openModal = ({ title, bodyHtml, footerHtml, onOpen }) => {
+  const openModal = ({ title, bodyHtml, footerHtml, size, onOpen }) => {
     let overlay = document.getElementById('modal-overlay');
     if (!overlay) {
       overlay = document.createElement('div');
@@ -112,8 +154,10 @@ const QrewUI = (() => {
       document.body.appendChild(overlay);
     }
 
+    const sizeClass = size ? ` modal-${size}` : '';
+
     overlay.innerHTML = `
-      <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-container${sizeClass}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-header">
           <h3 class="modal-title" id="modal-title">${escapeHtml(title)}</h3>
           <button class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">
@@ -164,31 +208,79 @@ const QrewUI = (() => {
   };
 
   // Confirmation Dialog
-  const confirmDialog = ({ title, message, confirmText = 'Confirm', confirmClass = 'btn-danger', onConfirm }) => {
+  const confirmDialog = ({
+    title,
+    message,
+    confirmText = 'Confirm',
+    confirmClass = 'btn-danger',
+    confirmStyle = '',
+    icon = 'alert',
+    iconColor = 'var(--color-danger)',
+    showDoNotAskAgain = true,
+    doNotAskAgainKey = null,
+    onConfirm
+  }) => {
+    const key = doNotAskAgainKey || (title ? `qrew_skip_confirm_${title.toLowerCase().replace(/[^a-z0-9]/g, '_')}` : null);
+
+    // If preference is saved to skip confirmation, directly execute onConfirm
+    if (key && typeof localStorage !== 'undefined' && localStorage.getItem(key) === 'true') {
+      if (onConfirm) onConfirm();
+      return;
+    }
+
     openModal({
       title: title || 'Confirm Action',
       bodyHtml: `
-        <div style="display:flex;gap:12px;align-items:flex-start;">
-          <div style="color:var(--color-danger);flex-shrink:0;margin-top:2px;">
-            ${getIcon('alert')}
+        <div style="display:flex;gap:14px;align-items:flex-start;">
+          <div style="color:${iconColor};flex-shrink:0;margin-top:2px;">
+            ${getIcon(icon)}
           </div>
-          <p style="font-size:13.5px;color:var(--color-text-primary);line-height:1.5;">${escapeHtml(message)}</p>
+          <div style="font-size:13.5px;color:var(--color-text-primary);line-height:1.5;">${message}</div>
         </div>
       `,
       footerHtml: `
-        <button class="btn btn-secondary" onclick="QrewUI.closeModal()">Cancel</button>
-        <button class="btn ${confirmClass}" id="confirm-dialog-btn">${escapeHtml(confirmText)}</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;">
+          ${showDoNotAskAgain ? `
+            <label class="confirm-do-not-ask">
+              <input type="checkbox" id="confirm-dialog-do-not-ask" />
+              <span>Do not ask again</span>
+            </label>
+          ` : '<div></div>'}
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="btn btn-secondary" onclick="QrewUI.closeModal()">Cancel</button>
+            <button class="btn ${confirmClass}" ${confirmStyle ? `style="${confirmStyle}"` : ''} id="confirm-dialog-btn">${escapeHtml(confirmText)}</button>
+          </div>
+        </div>
       `,
       onOpen: (modalEl) => {
         const btn = modalEl.querySelector('#confirm-dialog-btn');
+        const doNotAskCheckbox = modalEl.querySelector('#confirm-dialog-do-not-ask');
+
         if (btn) {
           btn.onclick = () => {
+            if (key && doNotAskCheckbox && doNotAskCheckbox.checked) {
+              try {
+                localStorage.setItem(key, 'true');
+              } catch (e) {
+                console.warn('Could not save do not ask again preference', e);
+              }
+            }
             closeModal();
             if (onConfirm) onConfirm();
           };
         }
       }
     });
+  };
+
+  const resetConfirmPreferences = () => {
+    try {
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith('qrew_skip_confirm_')) {
+          localStorage.removeItem(k);
+        }
+      });
+    } catch (e) {}
   };
 
   // Empty State
@@ -221,8 +313,10 @@ const QrewUI = (() => {
     actionBadge,
     showToast,
     openModal,
+    modal: openModal,
     closeModal,
     confirmDialog,
+    resetConfirmPreferences,
     emptyState,
     escapeHtml
   };
