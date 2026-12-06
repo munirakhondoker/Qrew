@@ -13,7 +13,6 @@ import {
   Plus,
   Search,
   ArrowRight,
-  CheckCircle2,
   MoreHorizontal
 } from 'lucide-react';
 
@@ -154,7 +153,7 @@ export const TenantOfficesTreeView: React.FC<TenantOfficesTreeViewProps> = ({
         offices: tenantMatches ? tenant.offices : matchedOffices,
         isMatched: tenantMatches || matchedOffices.length > 0
       };
-    }).filter((t) => (t as any).isMatched);
+    }).filter((t) => t.isMatched);
   }, [tenants, searchTerm, expandedTenants]);
 
   const totalOffices = useMemo(
@@ -211,7 +210,7 @@ export const TenantOfficesTreeView: React.FC<TenantOfficesTreeViewProps> = ({
         <div className="divide-y divide-[#EBE7E0]">
           {filteredTenants.length === 0 ? (
             <div className="p-12 text-center text-[#7A736B] text-sm">
-              No matching organizations or offices found for "{searchTerm}".
+              No matching organizations or offices found for &quot;{searchTerm}&quot;.
             </div>
           ) : (
             filteredTenants.map((tenant) => {
